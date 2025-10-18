@@ -1,0 +1,130 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ff7850c5-cb05-4077-b43d-797804294f90",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://api.openweathermap.org/data/2.5/weather?q=Sohag&appid=892e0656bf62d1249c25434cdd892770&units=metric",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "79b3979e-de1a-4a1e-9b57-f86ecbc08799",
+      "name": "HTTP Request",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "sendTo": "sohilaabdelhamid2004@gmail.com",
+        "subject": "Daily weather update",
+        "message": "=Good morning ☀️ Today's weather in {{ $json.name }}: - Temperature: {{ ($json.main.temp - 273.15).toFixed(1) }} °C - Humidity: {{ $json.main.humidity }}% - Sky: {{ $json.weather[0].description }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        416,
+        -224
+      ],
+      "id": "3d829d41-2f22-4dbc-9493-851d5d8390c1",
+      "name": "Send a message",
+      "webhookId": "b4d20245-a060-43f3-b708-e51d6c256c2d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BpNMApCSNvtA69bn",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "5253880693",
+        "text": "=🌦 Daily Weather Update City: {{ $json.name }} Temperature: {{ ($json.main.temp - 273.15).toFixed(1) }} °C Feels Like: {{ ($json.main.feels_like - 273.15).toFixed(1) }} °C Humidity: {{ $json.main.humidity }} % Sky: {{ $json.weather[0].description }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        416,
+        224
+      ],
+      "id": "826aa65b-1d7c-4d6f-a2b6-ac95fa842670",
+      "name": "Send a text message",
+      "webhookId": "df966ed0-d41d-4398-819f-f08fea80c2a3",
+      "credentials": {
+        "telegramApi": {
+          "id": "NVFxyfqXI3OvBtL6",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1ee9c787-fc39-44d4-bb3a-9768f13c834a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4d8abe0e8357c4837c910986c6da5126f6f968a96d0387f2c8b90c989cdf3c95"
+  },
+  "id": "9FdedVykj8TEhw8W",
+  "tags": []
+}
